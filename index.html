@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#12243F">
+<title>دليل الألوان من كوين</title>
+<style>
+:root{
+  --navy:#1B2A4A;
+  --navy-deep:#12243F;
+  --gold:#C9A96B;
+  --gold-deep:#A98A52;
+  --cream:#FBF7EF;
+  --page:#F5F1E8;
+  --card:#FFFFFF;
+  --ink:#1B2A4A;
+  --ink-2:#5F6779;
+  --hairline:#E4DCCC;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--page);
+  color:var(--ink);
+  font-family:"Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+  font-size:16px;
+  line-height:1.7;
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:rgba(201,169,107,.25);
+}
+.wrap{max-width:680px;margin:0 auto;padding:0 14px 40px}
+
+/* ---------- hero ---------- */
+.hero{
+  background:var(--navy-deep);
+  border-radius:0 0 22px 22px;
+  padding:30px 22px 26px;
+  text-align:center;
+  margin:0 -14px 18px;
+  border-bottom:3px solid var(--gold);
+}
+.brand{
+  font-family:Georgia,"Times New Roman",serif;
+  color:var(--gold);
+  font-size:13px;
+  letter-spacing:.42em;
+  text-indent:.42em;
+  margin:0 0 12px;
+}
+.hero h1{
+  font-size:30px;
+  line-height:1.25;
+  margin:0 0 8px;
+  color:var(--cream);
+  font-weight:700;
+  letter-spacing:0;
+}
+.hero .fact{
+  display:inline-block;
+  color:var(--gold);
+  font-size:13px;
+  border:1px solid rgba(201,169,107,.5);
+  border-radius:999px;
+  padding:3px 12px;
+  margin:0 0 14px;
+}
+.hero p{
+  margin:0;
+  color:rgba(251,247,239,.82);
+  font-size:15px;
+  line-height:1.75;
+}
+
+/* ---------- sections ---------- */
+section{
+  background:var(--card);
+  border:1px solid var(--hairline);
+  border-radius:var(--radius);
+  padding:18px 16px;
+  margin:0 0 14px;
+}
+.label{
+  display:block;
+  color:var(--gold-deep);
+  font-size:12px;
+  letter-spacing:.12em;
+  margin:0 0 4px;
+}
+h2{
+  font-size:20px;
+  line-height:1.4;
+  margin:0 0 14px;
+  color:var(--ink);
+  font-weight:700;
+}
+.hintline{color:var(--ink-2);font-size:13px;margin:-6px 0 14px}
+
+/* ---------- presets ---------- */
+.presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.preset{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:10px 4px 8px;border:1px solid var(--hairline);border-radius:12px;
+  background:var(--cream);color:var(--ink-2);cursor:pointer;min-height:76px;
+  font:inherit;font-size:12px;line-height:1.2;text-align:center;
+  transition:border-color .15s,box-shadow .15s;
+}
+.preset:hover{border-color:var(--gold)}
+.preset:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.preset.is-on{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);color:var(--ink)}
+.dot{width:26px;height:26px;border-radius:50%;border:1px solid rgba(0,0,0,.12);flex:0 0 auto}
+
+/* ---------- sliders ---------- */
+.sliders{display:grid;gap:16px;margin-top:20px}
+.slider-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+.slider-head span:first-child{font-size:14px;color:var(--ink)}
+.slider-val{font-size:13px;color:var(--gold-deep);font-variant-numeric:tabular-nums}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;
+  width:100%;height:34px;margin:0;background:transparent;cursor:pointer;
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:12px;border-radius:999px;border:1px solid rgba(0,0,0,.10);
+  background:linear-gradient(to left,#ff0000,#ffff00,#00ff00,#00ffff,#0000ff,#ff00ff,#ff0000);
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:26px;height:26px;border-radius:50%;
+  background:#fff;border:2px solid var(--navy);
+  box-shadow:0 1px 4px rgba(0,0,0,.25);
+  margin-top:-8px;
+}
+input[type=range]::-moz-range-track{
+  height:12px;border-radius:999px;border:1px solid rgba(0,0,0,.10);
+  background:linear-gradient(to left,#ff0000,#ffff00,#00ff00,#00ffff,#0000ff,#ff00ff,#ff0000);
+}
+input[type=range]::-moz-range-thumb{
+  width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--navy);
+  box-shadow:0 1px 4px rgba(0,0,0,.25);
+}
+input[type=range]#lightness::-webkit-slider-runnable-track{
+  background:linear-gradient(to left,#0b0b0b,#8a8a8a,#ffffff);
+}
+input[type=range]#lightness::-moz-range-track{
+  background:linear-gradient(to left,#0b0b0b,#8a8a8a,#ffffff);
+}
+
+/* ---------- current colour ---------- */
+.current{display:flex;align-items:center;gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--hairline)}
+.big{width:64px;height:64px;border-radius:14px;border:1px solid rgba(0,0,0,.12);flex:0 0 auto}
+.current-t{display:flex;flex-direction:column;gap:2px}
+.cur-name{font-weight:700;font-size:18px;color:var(--ink)}
+.hex{font-size:12px;letter-spacing:.06em;color:var(--ink-2);font-variant-numeric:tabular-nums}
+
+/* ---------- results panel ---------- */
+.panel{background:var(--navy-deep);border-radius:18px;padding:16px;display:grid;gap:12px}
+.pcard{background:rgba(255,255,255,.05);border:1px solid rgba(201,169,107,.32);border-radius:14px;padding:14px}
+.pcard-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:12px}
+.ptitle{color:var(--cream);font-weight:700;font-size:16px;line-height:1.4}
+.ptag{color:rgba(201,169,107,.95);font-size:12px;border:1px solid rgba(201,169,107,.45);border-radius:999px;padding:2px 9px;white-space:nowrap;flex:0 0 auto}
+.ptag.is-best{background:rgba(201,169,107,.16)}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cell{display:flex;flex-direction:column;align-items:center;gap:6px}
+.sq{width:100%;aspect-ratio:1/1;border-radius:10px;border:1px solid rgba(255,255,255,.22)}
+.sq.is-base{box-shadow:0 0 0 2px var(--gold)}
+.lbl{color:rgba(251,247,239,.92);font-size:12px;text-align:center;line-height:1.35;min-height:2.7em}
+.cell .hex{color:rgba(201,169,107,.85);font-size:10px}
+.pnote{color:rgba(251,247,239,.74);font-size:13px;line-height:1.65;margin:10px 0 0}
+
+/* ---------- 60/30/10 ---------- */
+.prop{border-top:1px solid rgba(201,169,107,.28);padding-top:14px}
+.prop-h{color:rgba(201,169,107,.95);font-size:13px;margin-bottom:10px}
+.bar{display:flex;height:46px;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.18)}
+.seg{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.prop-l{color:rgba(251,247,239,.62);font-size:12px;margin-top:8px}
+.panel-hint{color:rgba(251,247,239,.62);font-size:12px;margin:0}
+
+/* ---------- lists ---------- */
+.bullets{margin:0;padding:0 18px 0 0;list-style:none}
+.bullets li{position:relative;padding:6px 16px 6px 0;font-size:15px;color:var(--ink)}
+.bullets li::before{content:"";position:absolute;right:0;top:1.05em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.numlist{margin:0;padding:0;list-style:none;counter-reset:n}
+.numlist li{position:relative;padding:10px 40px 10px 0;font-size:15px;color:var(--ink);border-bottom:1px solid var(--hairline)}
+.numlist li:last-child{border-bottom:0;padding-bottom:0}
+.numlist li::before{
+  counter-increment:n;content:counter(n, arabic-indic);
+  position:absolute;right:0;top:12px;width:24px;height:24px;border-radius:50%;
+  border:1px solid rgba(201,169,107,.6);color:var(--gold-deep);
+  font-size:12px;display:flex;align-items:center;justify-content:center;
+}
+
+/* ---------- ready combos ---------- */
+.ready{display:grid;gap:10px}
+.ready-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--hairline);border-radius:12px;background:var(--cream)}
+.num{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--gold-deep);border:1px solid rgba(201,169,107,.6)}
+.ready-t{flex:1 1 auto;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ready-n{font-weight:700;font-size:15px;color:var(--ink)}
+.ready-d{font-size:12px;color:var(--ink-2)}
+.mini{flex:0 0 auto;display:flex;gap:4px}
+.mini-dot{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+
+/* ---------- callout ---------- */
+.callout{background:var(--cream);border:1px solid var(--hairline);border-right:4px solid var(--gold);border-radius:12px;padding:14px 16px}
+.callout h3{margin:0 0 6px;font-size:16px;color:var(--ink)}
+.callout p{margin:0;font-size:15px;color:var(--ink-2)}
+.wa{color:var(--navy);font-weight:700;direction:ltr;display:inline-block;unicode-bidi:embed;font-variant-numeric:tabular-nums}
+
+.closing{color:var(--ink-2);font-size:12px;line-height:1.7;text-align:center;margin:18px 6px 0}
+
+@media (min-width:600px){
+  .presets{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+  .panel{grid-template-columns:1fr 1fr;align-items:start;padding:20px}
+  .prop{grid-column:1/-1}
+  .sliders{grid-template-columns:1fr 1fr;gap:22px}
+  .hero h1{font-size:34px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="brand">QUEEN</p>
+    <h1>دليل الألوان</h1>
+    <span class="fact">من قماش كوين</span>
+    <p>اختاري لون، وهنقولك أحسن ألوان تمشي معاه، وإزاي توزّعيها على القطعة.</p>
+  </header>
+
+  <section>
+    <span class="label">اختاري لونك</span>
+    <h2>اضغطي على لون، أو حرّكي المؤشر</h2>
+
+    <div class="presets" id="presets"></div>
+
+    <div class="sliders">
+      <div>
+        <div class="slider-head"><span>درجة اللون</span><span class="slider-val" id="hueVal">٢٢٠°</span></div>
+        <input type="range" id="hue" min="0" max="360" step="1" value="220" aria-label="درجة اللون">
+      </div>
+      <div>
+        <div class="slider-head"><span>أفتح / أغمق</span><span class="slider-val" id="lightVal">٣٠٪</span></div>
+        <input type="range" id="lightness" min="5" max="95" step="1" value="30" aria-label="أفتح أو أغمق">
+      </div>
+    </div>
+
+    <div class="current">
+      <span class="big" id="bigSwatch" aria-hidden="true"></span>
+      <div class="current-t">
+        <span class="cur-name" id="curName">أزرق غامق</span>
+        <bdi class="hex" dir="ltr" id="curHex">#2A416F</bdi>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <span class="label">النتيجة</span>
+    <h2>أحسن تركيبات مع اللون ده</h2>
+    <div class="panel" id="panel"></div>
+  </section>
+
+  <section>
+    <span class="label">القاعدة</span>
+    <h2>قاعدة ٦٠ / ٣٠ / ١٠</h2>
+    <p style="margin:0 0 10px;font-size:15px">أي تركيبة حلوة بتتوزّع على ثلاث درجات. واحدة كبيرة، واحدة تانية، ولمسة صغيرة هي اللي بتفرق.</p>
+    <ul class="bullets">
+      <li>٦٠٪ لون أساسي: الفستان أو الطقم.</li>
+      <li>٣٠٪ لون تاني: البلوزة، الجيبة، الشال، أو الجاكيت.</li>
+      <li>١٠٪ لمسة: حزام، إيشارب، شنطة، أو أزرار.</li>
+      <li>ومعاهم دايمًا لون محايد: بيج، كريمي، أوف وايت، رمادي، أو كحلي.</li>
+    </ul>
+  </section>
+
+  <section>
+    <span class="label">جاهزة</span>
+    <h2>٦ تركيبات جاهزة</h2>
+    <div class="ready" id="ready"></div>
+  </section>
+
+  <section>
+    <span class="label">نصايح</span>
+    <h2>قبل ما تختاري القماش</h2>
+    <ol class="numlist">
+      <li>لو التفصيل فيه كسر أو أكستنشن أو ساق، اختاري قماش سادة. التفصيل هو اللي يبان.</li>
+      <li>المطبوع والكاروه: خدي لون واحد منه واعملي بيه قطعة سادة تانية.</li>
+      <li>اللامع مع المطفي: ساتان مع كريب أو جوخ، شكل غالي من غير مبالغة.</li>
+      <li>درجات نفس اللون (كحلي + لبني + سماوي) بتدي شكل مرتب وطويل.</li>
+      <li>حطّي القماش جانب وشك في نور النهار قبل ما تقرري.</li>
+    </ol>
+  </section>
+
+  <section>
+    <span class="label">مساعده</span>
+    <h2>عايزة مساعدة في الاختيار؟</h2>
+    <div class="callout">
+      <h3>ابعتيلنا صورة الموديل أو التفصيلة</h3>
+      <p>هنقولك القماش المناسب واللون اللي يمشي معاه. واتساب <span class="wa">01020280202</span>، وشحن لكل المحافظات.</p>
+    </div>
+  </section>
+
+  <p class="closing">الألوان محسوبة من دائرة الألوان، والأرقام استرشادية. آخر تحديث ٦ ديسمبر ٢٠٢٦. مفيش أي حاجة بتتبعت من الصفحة.</p>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var GOLD = '#C9A96B';
+
+  /* ---------- colour maths ---------- */
+  function hexToRgb(hex){
+    var h = hex.replace('#','');
+    return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+  }
+  function rgbToHex(r,g,b){
+    function f(v){ return Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0'); }
+    return ('#'+f(r)+f(g)+f(b)).toUpperCase();
+  }
+  function rgbToHsl(r,g,b){
+    var rn=r/255, gn=g/255, bn=b/255;
+    var max=Math.max(rn,gn,bn), min=Math.min(rn,gn,bn);
+    var l=(max+min)/2, h=0, s=0;
+    if(max!==min){
+      var d=max-min;
+      s = l>0.5 ? d/(2-max-min) : d/(max+min);
+      if(max===rn) h=((gn-bn)/d + (gn<bn?6:0))*60;
+      else if(max===gn) h=((bn-rn)/d + 2)*60;
+      else h=((rn-gn)/d + 4)*60;
+    }
+    return {h:Math.round(h), s:Math.round(s*100), l:Math.round(l*100)};
+  }
+  function hslToHex(c){
+    var h=c.h, s=c.s, l=c.l;
+    var sn=Math.max(0,Math.min(100,s))/100;
+    var ln=Math.max(0,Math.min(100,l))/100;
+    var C=(1-Math.abs(2*ln-1))*sn;
+    var hp=(((h%360)+360)%360)/60;
+    var x=C*(1-Math.abs((hp%2)-1));
+    var r=0,g=0,b=0;
+    if(hp<1){r=C;g=x;b=0;}
+    else if(hp<2){r=x;g=C;b=0;}
+    else if(hp<3){r=0;g=C;b=x;}
+    else if(hp<4){r=0;g=x;b=C;}
+    else if(hp<5){r=x;g=0;b=C;}
+    else {r=C;g=0;b=x;}
+    var m=ln-C/2;
+    return rgbToHex((r+m)*255,(g+m)*255,(b+m)*255);
+  }
+  function toLab(hex){
+    var rgb=hexToRgb(hex).map(function(v){
+      var c=v/255;
+      return c<=0.04045 ? c/12.92 : Math.pow((c+0.055)/1.055,2.4);
+    });
+    var r0=rgb[0], g0=rgb[1], b0=rgb[2];
+    var x=(r0*0.4124+g0*0.3576+b0*0.1805)/0.95047;
+    var y=r0*0.2126+g0*0.7152+b0*0.0722;
+    var z=(r0*0.0193+g0*0.1192+b0*0.9505)/1.08883;
+    function f(t){ return t>0.008856 ? Math.cbrt(t) : 7.787*t+16/116; }
+    return [116*f(y)-16, 500*(f(x)-f(y)), 200*(f(y)-f(z))];
+  }
+
+  var NAMED = [
+    {name:'أبيض',hex:'#FFFFFF'},{name:'أوف وايت',hex:'#F5F1E8'},{name:'كريمي',hex:'#F1E7D3'},
+    {name:'بيج',hex:'#E3D5C0'},{name:'كافيه',hex:'#C9B79C'},{name:'رمادي فاتح',hex:'#D5D7DA'},
+    {name:'رمادي',hex:'#9AA0A6'},{name:'رمادي غامق',hex:'#5A6068'},{name:'أسود',hex:'#1A1A1A'},
+    {name:'كحلي',hex:'#1B2A4A'},{name:'أزرق ملكي',hex:'#274B8F'},{name:'أزرق',hex:'#2F6FB0'},
+    {name:'لبني',hex:'#A8C6E5'},{name:'سماوي',hex:'#7FC4D8'},{name:'تركواز',hex:'#2E8B8B'},
+    {name:'أخضر',hex:'#3F7A4A'},{name:'أخضر فاتح',hex:'#9CC08A'},{name:'زيتي',hex:'#6B7A4F'},
+    {name:'خردلي',hex:'#C9A227'},{name:'أصفر',hex:'#E8C33A'},{name:'برتقالي',hex:'#E08A2E'},
+    {name:'تيراكوتا',hex:'#B4643F'},{name:'طوبي',hex:'#A9503C'},{name:'بني',hex:'#6B4A32'},
+    {name:'كراميل',hex:'#B08055'},{name:'نبيتي',hex:'#6E1F2B'},{name:'أحمر',hex:'#C0392B'},
+    {name:'مرجاني',hex:'#E2735F'},{name:'وردي بودرة',hex:'#E7C3C4'},{name:'وردي',hex:'#D98BA6'},
+    {name:'فوشيا',hex:'#C2247E'},{name:'موف',hex:'#8E7BA8'},{name:'لافندر',hex:'#C3B6DC'},
+    {name:'بنفسجي',hex:'#6B4E9B'},{name:'ذهبي',hex:'#C9A96B'},{name:'نحاسي',hex:'#B57B4E'},
+    {name:'فضي',hex:'#C6C9CC'},{name:'بني غامق',hex:'#3A2A1E'},{name:'كحلي غامق',hex:'#101A2E'},
+    {name:'أزرق غامق',hex:'#1F3A66'},{name:'أخضر غامق',hex:'#2C4A33'},{name:'نبيتي غامق',hex:'#4A1520'},
+    {name:'بنفسجي غامق',hex:'#3A2A5C'},{name:'خردلي غامق',hex:'#8A6E20'},{name:'ذهبي غامق',hex:'#8C6B34'},
+    {name:'توتي',hex:'#B0405C'},{name:'ليموني',hex:'#9BC22B'}
+  ];
+  var LABS = NAMED.map(function(n){ return {name:n.name, hex:n.hex, lab:toLab(n.hex)}; });
+
+  function nameOf(hex){
+    var lab=toLab(hex), best=LABS[0], bestD=Infinity;
+    for(var i=0;i<LABS.length;i++){
+      var n=LABS[i];
+      var d=Math.pow(n.lab[0]-lab[0],2)+Math.pow(n.lab[1]-lab[1],2)+Math.pow(n.lab[2]-lab[2],2);
+      if(d<bestD){bestD=d;best=n;}
+    }
+    return best.name;
+  }
+  function sw(hex, extra){
+    var h=hex.toUpperCase();
+    var o={hex:h, name:nameOf(h)};
+    if(extra){ for(var k in extra){ if(Object.prototype.hasOwnProperty.call(extra,k)) o[k]=extra[k]; } }
+    return o;
+  }
+  function shift(base,dh,dl,ds){
+    ds=ds||0;
+    return hslToHex({h:base.h+dh, s:base.s+ds, l:base.l+dl});
+  }
+  function isNeutral(base){ return base.s<20 || base.l>80 || base.l<12; }
+  function isWarm(base){ return base.h<75 || base.h>320; }
+  function near(a,b){
+    var A=toLab(a), B=toLab(b);
+    return Math.pow(A[0]-B[0],2)+Math.pow(A[1]-B[1],2)+Math.pow(A[2]-B[2],2) < 90;
+  }
+  function ink(hex){
+    var rgb=hexToRgb(hex);
+    var lum=(0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2])/255;
+    return lum>0.62 ? '#1B2A4A' : '#FBF7EF';
+  }
+
+  var NEUTRAL_POOL=['#F1E7D3','#C6C9CC','#B4643F','#6B7A4F','#1B2A4A','#E3D5C0','#9AA0A6','#1A1A1A'];
+
+  /* ---------- palettes ---------- */
+  function palettesFor(base){
+    var hex=hslToHex(base);
+    var out=[];
+
+    if(isNeutral(base)){
+      var picks=[
+        {key:'navy', tag:'أضمن تركيبة', note:'الكحلي بيشد اللون الفاتح، والذهبي بيدّي شكل غالي. حلو للفستان والطقم.', a:'#1B2A4A', b:GOLD, props:true},
+        {key:'terra',tag:'دافي', note:'درجات ترابية بتدفّي الشكل، ومناسبة للشتا والصيف.', a:'#B4643F', b:'#6B4A32'},
+        {key:'olive',tag:'هادي', note:'تركيبة هادية وشيك، والأخضر الزيتي بيكمّل اللون الفاتح.', a:'#6B7A4F', b:'#F1E7D3'},
+        {key:'black',tag:'للسهرة', note:'تباين قوي من غير ما تزحم العين، واللمسة الفاتحة هي اللي بتفرق.', a:'#1A1A1A', b:'#C6C9CC'}
+      ];
+      var used=[hex];
+      function pick(want){
+        function ok(c){ return !near(c,hex) && !used.some(function(u){return near(u,c);}); }
+        var chosen = ok(want) ? want : NEUTRAL_POOL.filter(ok)[0];
+        var value = chosen || want;
+        used.push(value);
+        return value;
+      }
+      picks.forEach(function(p){
+        var a=sw(pick(p.a)), b=sw(pick(p.b));
+        var colors=[sw(hex,{base:true}), a, b];
+        out.push({
+          key:p.key,
+          title:'مع '+a.name+' و'+b.name,
+          tag:p.tag,
+          note:p.note,
+          colors:colors,
+          props: p.props ? colors : undefined
+        });
+      });
+      return out;
+    }
+
+    var neutralWarm=isWarm(base);
+    var neutral = neutralWarm ? sw('#E3D5C0') : sw('#D5D7DA');
+    var neutral2 = neutralWarm ? sw('#F1E7D3') : sw('#F5F1E8');
+
+    out.push({
+      key:'mono', title:'لون واحد بدرجاته', tag:'أسهل وأشيك',
+      note:'نفس اللون بثلاث درجات. الفستان بلونك، والطرح أو الجاكيت أفتح، والحزام أغمق.',
+      colors:[sw(shift(base,0,-20),{role:'أغمق درجة'}), sw(hex,{role:'لونك',base:true}), sw(shift(base,0,20),{role:'أفتح درجة'})]
+    });
+    out.push({
+      key:'neutral', title:'مع '+(neutralWarm?'بيج وكريمي':'رمادي وأوف وايت'), tag:'مضمونة',
+      note:'لونك مع لون محايد. مفيش لون هيتعارض، والقطعة بتبان أطول وأرتب.',
+      colors:[sw(hex,{base:true}), neutral, neutral2],
+      props:[sw(hex), neutral, sw(GOLD)]
+    });
+    out.push({
+      key:'analogous', title:'ألوان متجاورة', tag:'هادية',
+      note:'ألوان جنب بعضها في الدايرة، فالتركيبة مريحة للعين. حلوة للنهار والشغل.',
+      colors:[sw(hex,{base:true}), sw(shift(base,-32,0)), sw(shift(base,32,0))]
+    });
+    out.push({
+      key:'complement', title:'لونين متقابلين', tag:'تباين قوي',
+      note:'اللون المقابل بيعمل تباين ملفت. خليه في قطعة صغيرة: شال، إيشارب، أو شنطة.',
+      colors:[sw(hex,{base:true}), sw(shift(base,180,0)), sw(shift(base,180,-18))]
+    });
+    out.push({
+      key:'triad', title:'مثلث الألوان', tag:'جريئة',
+      note:'ثلاث ألوان متباعدة. واحدة أساسية، والتانية والتالتة لمسات صغيرة بس.',
+      colors:[sw(hex,{base:true}), sw(shift(base,120,0)), sw(shift(base,-120,0))]
+    });
+    return out;
+  }
+
+  var AR_DIGITS='٠١٢٣٤٥٦٧٨٩';
+  function arNum(n){ return String(n).replace(/\d/g, function(d){ return AR_DIGITS[+d]; }); }
+
+  var PRESETS=[
+    {name:'كحلي',hex:'#1B2A4A'},{name:'نبيتي',hex:'#6E1F2B'},{name:'زيتي',hex:'#6B7A4F'},
+    {name:'تركواز',hex:'#2E8B8B'},{name:'خردلي',hex:'#C9A227'},{name:'تيراكوتا',hex:'#B4643F'},
+    {name:'بني',hex:'#6B4A32'},{name:'موف',hex:'#8E7BA8'},{name:'وردي بودرة',hex:'#E7C3C4'},
+    {name:'لبني',hex:'#A8C6E5'},{name:'أحمر',hex:'#C0392B'},{name:'أخضر',hex:'#3F7A4A'},
+    {name:'أزرق ملكي',hex:'#274B8F'},{name:'بنفسجي',hex:'#6B4E9B'},{name:'برتقالي',hex:'#E08A2E'},
+    {name:'بيج',hex:'#E3D5C0'},{name:'كريمي',hex:'#F1E7D3'},{name:'أوف وايت',hex:'#F5F1E8'},
+    {name:'رمادي',hex:'#9AA0A6'},{name:'فضي',hex:'#C6C9CC'},{name:'أسود',hex:'#1A1A1A'},
+    {name:'ذهبي',hex:'#C9A96B'},{name:'طوبي',hex:'#A9503C'},{name:'سماوي',hex:'#7FC4D8'}
+  ];
+
+  var READY=[
+    {name:'كحلي + بيج + لمسة ذهبي', detail:'كلاسيك شيك، ينفع شغل وخروج', colors:['#1B2A4A','#E3D5C0','#C9A96B']},
+    {name:'أبيض + أسود + نبيتي', detail:'قوي وأنيق، مضمون في أي وقت', colors:['#F5F1E8','#1A1A1A','#6E1F2B']},
+    {name:'زيتي + كريمي + بني', detail:'هادي ودافي، حلو للشتا', colors:['#6B7A4F','#F1E7D3','#6B4A32']},
+    {name:'رمادي + وردي بودرة', detail:'ناعم ورومانسي من غير مبالغة', colors:['#C9CCD1','#E7C3C4','#8A8F98']},
+    {name:'تيراكوتا + بيج + أوف وايت', detail:'دافي وطبيعي، شكله غالي', colors:['#B4643F','#E3D5C0','#F5F1E8']},
+    {name:'تركواز + أبيض + جينز', detail:'منعش، حلو للصيف والنهار', colors:['#2E8B8B','#F5F1E8','#3A5A8C']}
+  ];
+
+  /* ---------- build ---------- */
+  var state={h:220, s:45, l:30};
+
+  var presetsEl=document.getElementById('presets');
+  var panelEl=document.getElementById('panel');
+  var readyEl=document.getElementById('ready');
+  var hueEl=document.getElementById('hue');
+  var lightEl=document.getElementById('lightness');
+  var hueVal=document.getElementById('hueVal');
+  var lightVal=document.getElementById('lightVal');
+  var bigSwatch=document.getElementById('bigSwatch');
+  var curName=document.getElementById('curName');
+  var curHex=document.getElementById('curHex');
+
+  function el(tag, cls, text){
+    var n=document.createElement(tag);
+    if(cls) n.className=cls;
+    if(text!==undefined && text!==null) n.textContent=text;
+    return n;
+  }
+
+  PRESETS.forEach(function(p){
+    var b=el('button','preset');
+    b.type='button';
+    b.setAttribute('data-hex', p.hex.toUpperCase());
+    var d=el('span','dot');
+    d.style.background=p.hex;
+    d.setAttribute('aria-hidden','true');
+    b.appendChild(d);
+    b.appendChild(el('span','pname', p.name));
+    b.addEventListener('click', function(){
+      var rgb=hexToRgb(p.hex);
+      var hsl=rgbToHsl(rgb[0],rgb[1],rgb[2]);
+      state={h:hsl.h, s:hsl.s, l:hsl.l};
+      hueEl.value=hsl.h;
+      lightEl.value=hsl.l;
+      render();
+    });
+    presetsEl.appendChild(b);
+  });
+
+  READY.forEach(function(r,i){
+    var row=el('div','ready-row');
+    row.appendChild(el('span','num', '١٢٣٤٥٦'.charAt(i)));
+    var t=el('div','ready-t');
+    t.appendChild(el('span','ready-n', r.name));
+    t.appendChild(el('span','ready-d', r.detail));
+    row.appendChild(t);
+    var mini=el('span','mini');
+    r.colors.forEach(function(c){
+      var dot=el('span','mini-dot');
+      dot.style.background=c;
+      dot.setAttribute('aria-hidden','true');
+      mini.appendChild(dot);
+    });
+    row.appendChild(mini);
+    readyEl.appendChild(row);
+  });
+
+  function swatchRow(colors){
+    var row=el('div','row');
+    colors.forEach(function(c){
+      var cell=el('div','cell');
+      var sq=el('span','sq'+(c.base?' is-base':''));
+      sq.style.background=c.hex;
+      sq.setAttribute('aria-hidden','true');
+      cell.appendChild(sq);
+      cell.appendChild(el('span','lbl', c.role || c.name));
+      var hx=el('span','hex', c.hex);
+      hx.setAttribute('dir','ltr');
+      cell.appendChild(hx);
+      row.appendChild(cell);
+    });
+    return row;
+  }
+
+  function render(){
+    var hex=hslToHex(state);
+    var palettes=palettesFor(state);
+    var recommended=null;
+    for(var i=0;i<palettes.length;i++){ if(palettes[i].props){ recommended=palettes[i]; break; } }
+    if(!recommended) recommended=palettes[0];
+
+    hueVal.textContent=arNum(state.h)+'°';
+    lightVal.textContent=arNum(state.l)+'٪';
+    bigSwatch.style.background=hex;
+    curName.textContent=nameOf(hex);
+    curHex.textContent=hex;
+
+    var on=presetsEl.querySelectorAll('.preset');
+    for(var j=0;j<on.length;j++){
+      var match = on[j].getAttribute('data-hex')===hex;
+      on[j].classList.toggle('is-on', match);
+      on[j].setAttribute('aria-pressed', match ? 'true' : 'false');
+    }
+
+    panelEl.innerHTML='';
+
+    palettes.forEach(function(p){
+      var card=el('div','pcard');
+      var head=el('div','pcard-h');
+      head.appendChild(el('span','ptitle', p.title));
+      head.appendChild(el('span','ptag'+(p.props?' is-best':''), p.tag));
+      card.appendChild(head);
+      card.appendChild(swatchRow(p.colors));
+      card.appendChild(el('p','pnote', p.note));
+      panelEl.appendChild(card);
+    });
+
+    if(recommended.props){
+      var prop=el('div','prop');
+      prop.appendChild(el('div','prop-h', 'توزيع '+recommended.title));
+      var bar=el('div','bar');
+      [{p:60,c:recommended.props[0]},{p:30,c:recommended.props[1]},{p:10,c:recommended.props[2]}].forEach(function(s){
+        var seg=el('div','seg');
+        seg.style.flex=String(s.p);
+        seg.style.background=s.c.hex;
+        seg.style.color=ink(s.c.hex);
+        seg.appendChild(el('span',null, arNum(s.p)+'٪'));
+        bar.appendChild(seg);
+      });
+      prop.appendChild(bar);
+      prop.appendChild(el('div','prop-l','القطعة الكبيرة · القطعة التانية · اللمسة'));
+      panelEl.appendChild(prop);
+    }
+
+    panelEl.appendChild(el('p','panel-hint','الإطار الذهبي حوالين اللون معناه: ده اللون اللي انتي اختارتيه.'));
+  }
+
+  hueEl.addEventListener('input', function(){ state.h=+hueEl.value; render(); });
+  lightEl.addEventListener('input', function(){ state.l=+lightEl.value; render(); });
+
+  render();
+})();
+</script>
+</body>
+</html>
